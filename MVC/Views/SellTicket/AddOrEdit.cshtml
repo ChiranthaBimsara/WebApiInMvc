@@ -1,0 +1,73 @@
+﻿@model MVC.Models.mvcSellTicketModel
+
+@{
+    ViewBag.Title = "AddOrEdit";
+}
+
+<div class="form-body">
+    @using (Html.BeginForm())
+    {
+        <div class="form-group">
+            @Html.LabelFor(model => model.SellID)
+            @Html.EditorFor(model => model.SellID)
+            @Html.ValidationMessageFor(model => model.SellID)
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.TicketID)
+            @Html.EditorFor(model => model.TicketID)
+            @Html.ValidationMessageFor(model => model.TicketID)
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.EventID)
+            @Html.EditorFor(model => model.EventID)
+            @Html.ValidationMessageFor(model => model.EventID)
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.QuantitySold)
+            @Html.EditorFor(model => model.QuantitySold)
+            @Html.ValidationMessageFor(model => model.QuantitySold)
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.SellDate)
+            @Html.EditorFor(model => model.SellDate)
+            @Html.ValidationMessageFor(model => model.SellDate)
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.TotalAmount)
+            @Html.EditorFor(model => model.TotalAmount)
+            @Html.ValidationMessageFor(model => model.TotalAmount)
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.CustomerName)
+            @Html.EditorFor(model => model.CustomerName)
+            @Html.ValidationMessageFor(model => model.CustomerName)
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.CustomerEmail)
+            @Html.EditorFor(model => model.CustomerEmail)
+            @Html.ValidationMessageFor(model => model.CustomerEmail)
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.PaymentMethod)
+            @Html.EditorFor(model => model.PaymentMethod)
+            @Html.ValidationMessageFor(model => model.PaymentMethod)
+        </div>
+
+        <div class="form-group">
+            <input type="submit" value="Submit" class="btn btn-primary" />
+            <input type="reset" value="Reset" class="btn btn-secondary" />
+        </div>
+    }
+</div>
+
+@section scripts{
+    @Scripts.Render("~/bundles/jqueryval")
+}

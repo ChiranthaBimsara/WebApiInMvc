@@ -1,0 +1,62 @@
+﻿@model IEnumerable<MVC.Models.mvcEventModel>
+
+@{ ViewBag.Title = "Index"; }
+
+<br />
+
+<p>
+    <a href="@Url.Action("AddOrEdit", "Event")" class="btn btn-default"><i class="bi bi-plus"></i> Create New</a>
+</p>
+<table class="table table-striped">
+    <thead class="table-heading">
+        <tr>
+            <th>@Html.DisplayNameFor(model => model.EventID)</th>
+            <th>@Html.DisplayNameFor(model => model.EventName)</th>
+            <th>@Html.DisplayNameFor(model => model.EventDate)</th>
+            <th>@Html.DisplayNameFor(model => model.Location)</th>
+            <th>@Html.DisplayNameFor(model => model.TicketPrice)</th>
+            <th>@Html.DisplayNameFor(model => model.TotalTickets)</th>
+            <th>@Html.DisplayNameFor(model => model.AvailableTickets)</th>
+            <th>@Html.DisplayNameFor(model => model.PartnerID)</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (Model != null)
+        {
+            foreach (var item in Model)
+            {
+<tr>
+    <td>@Html.DisplayFor(modelItem => item.EventID)</td>
+    <td>@Html.DisplayFor(modelItem => item.EventName)</td>
+    <td>@Html.DisplayFor(modelItem => item.EventDate)</td>
+    <td>@Html.DisplayFor(modelItem => item.Location)</td>
+    <td>@Html.DisplayFor(modelItem => item.TicketPrice)</td>
+    <td>@Html.DisplayFor(modelItem => item.TotalTickets)</td>
+    <td>@Html.DisplayFor(modelItem => item.AvailableTickets)</td>
+    <td>@Html.DisplayFor(modelItem => item.PartnerID)</td>
+    <td>
+        <a href="@Url.Action("AddOrEdit", "Event", new { id = item.EventID })" class="btn btn-default"><i class="fa fa-pencil"></i> Edit</a>
+        <a onclick="Delete(@item.EventID)" class="btn btn-default"><i class="fa fa-trash"></i> Delete</a>
+    </td>
+</tr> }
+            }
+
+    </tbody>
+</table>
+
+@section scripts {
+    <script>
+    $(function () {
+      var successMessage = '@TempData["SuccessMessage"]';
+      if (successMessage != '')
+        alertify.success(successMessage);
+    });
+
+    function Delete(id) {
+      alertify.confirm('Web Api CRUD Operation', 'Are you sure to delete this record?', function () {
+        window.location.href = '@Url.Action("Delete", "Event")/' + id;
+      }, null);
+    }
+    </script>
+}

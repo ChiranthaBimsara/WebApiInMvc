@@ -1,0 +1,100 @@
+﻿/* Base Styles (consider using a separate file) */
+body {
+    font-family: Arial, sans-serif;
+    color: #343a40;
+    background-color: #f8f9fa;
+    padding: 50px 0; /* Combine top and bottom padding */
+}
+
+h1, h2, h3, h4, h5, h6 {
+    margin: 0;
+    padding: 0;
+}
+
+/* Content Styles */
+.body-content {
+    padding: 15px;
+}
+
+/* Forms */
+input,
+select,
+textarea {
+    max-width: 280px;
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 10px;
+    border: 1px solid #ced4da;
+    border-radius: 4px;
+    box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.075);
+    transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+}
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+        border-color: #80bdff;
+        outline: 0;
+        box-shadow: 0 0 8px rgba(128, 189, 255, 0.6);
+    }
+
+
+.btn-default {
+    background-color: #007bff;
+    border-color: #0056b3;
+    color: white;
+    padding: 10px 20px;
+    font-size: 16px;
+    border-radius: 4px;
+    text-transform: uppercase;
+    transition: background-color 0.3s, border-color 0.3s;
+    display: inline-flex;
+    align-items: center;
+}
+
+.btn-default i {
+    margin-right: 5px;
+}
+
+    .btn-default:hover,
+    .btn-default:focus {
+        background-color: #0056b3;
+        border-color: #004c9f; /* Darker shade of #0056b3 */
+    }
+
+/* Tables */
+.table {
+    width: 100%;
+    margin-bottom: 20px;
+    border-collapse: collapse;
+    background-color: #ffffff;
+}
+
+    .table th,
+    .table td {
+        padding: 12px;
+        text-align: left;
+        border-bottom: 1px solid #dee2e6;
+    }
+
+    .table th {
+        background-color: #f8f9fa;
+        font-weight: bold;
+        color: #495057;
+    }
+
+.table-striped tbody tr:nth-of-type(odd) {
+    background-color: #f2f2f2;
+}
+
+.table-striped tbody tr:hover {
+    background-color: #e9ecef;
+}
+
+.table-heading {
+    background-color: #343a40;
+    color: white;
+    padding: 15px 20px;
+    font-size: 18px;
+    text-align: center; /* Optional: Center the heading text */
+}

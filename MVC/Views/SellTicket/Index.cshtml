@@ -1,0 +1,67 @@
+﻿@model IEnumerable<MVC.Models.mvcSellTicketModel>
+
+@{
+    ViewBag.Title = "Index";
+}
+
+<br />
+
+<p>
+    <a href="@Url.Action("AddOrEdit", "SellTicket")" class="btn btn-default"><i class="bi bi-plus"></i> Create New</a>
+</p>
+<table class="table table-striped">
+    <thead class="table-heading">
+        <tr>
+            <th>@Html.DisplayNameFor(model => model.SellID)</th>
+            <th>@Html.DisplayNameFor(model => model.TicketID)</th>
+            <th>@Html.DisplayNameFor(model => model.EventID)</th>
+            <th>@Html.DisplayNameFor(model => model.QuantitySold)</th>
+            <th>@Html.DisplayNameFor(model => model.SellDate)</th>
+            <th>@Html.DisplayNameFor(model => model.TotalAmount)</th>
+            <th>@Html.DisplayNameFor(model => model.CustomerName)</th>
+            <th>@Html.DisplayNameFor(model => model.CustomerEmail)</th>
+            <th>@Html.DisplayNameFor(model => model.PaymentMethod)</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (Model != null)
+        {
+            foreach (var item in Model)
+            {
+                <tr>
+                    <td>@Html.DisplayFor(modelItem => item.SellID)</td>
+                    <td>@Html.DisplayFor(modelItem => item.TicketID)</td>
+                    <td>@Html.DisplayFor(modelItem => item.EventID)</td>
+                    <td>@Html.DisplayFor(modelItem => item.QuantitySold)</td>
+                    <td>@Html.DisplayFor(modelItem => item.SellDate)</td>
+                    <td>@Html.DisplayFor(modelItem => item.TotalAmount)</td>
+                    <td>@Html.DisplayFor(modelItem => item.CustomerName)</td>
+                    <td>@Html.DisplayFor(modelItem => item.CustomerEmail)</td>
+                    <td>@Html.DisplayFor(modelItem => item.PaymentMethod)</td>
+                    <td>
+                        <a href="@Url.Action("AddOrEdit", "SellTicket", new { id = item.SellID })" class="btn btn-default"><i class="fa fa-pencil"></i> Edit</a>
+                        <a onclick="Delete(@item.SellID)" class="btn btn-default"><i class="fa fa-trash"></i> Delete</a>
+                    </td>
+                </tr>
+            }
+        }
+    </tbody>
+</table>
+
+@section scripts {
+    <script>
+        $(function () {
+            var successMessage = '@TempData["SuccessMessage"]';
+            if (successMessage != '') {
+                alertify.success(successMessage);
+            }
+        });
+
+        function Delete(id) {
+            alertify.confirm('Web Api CRUD Operation', 'Are you sure to delete this record?', function () {
+                window.location.href = '@Url.Action("Delete", "SellTicket")/' + id;
+            }, null);
+        }
+    </script>
+}
